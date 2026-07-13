@@ -1,0 +1,16 @@
+[
+  {"day": "2026-03-01", "sessions": 4200, "signups": 58,  "revenue": 12400, "bounceRate": 0.44},
+  {"day": "2026-03-02", "sessions": 4550, "signups": 63,  "revenue": 13100, "bounceRate": 0.42},
+  {"day": "2026-03-03", "sessions": 3980, "signups": 51,  "revenue": 11800, "bounceRate": 0.47},
+  {"day": "2026-03-04", "sessions": 5120, "signups": 74,  "revenue": 15600, "bounceRate": 0.39},
+  {"day": "2026-03-05", "sessions": 6030, "signups": 88,  "revenue": 18250, "bounceRate": 0.36},
+  {"day": "2026-03-06", "sessions": 6600, "signups": 95,  "revenue": 20100, "bounceRate": 0.35},
+  {"day": "2026-03-07", "sessions": 7100, "signups": 102, "revenue": 22400, "bounceRate": 0.33},
+  {"day": "2026-03-08", "sessions": 5400, "signups": 70,  "revenue": 16800, "bounceRate": 0.41},
+  {"day": "2026-03-09", "sessions": 4800, "signups": 61,  "revenue": 14300, "bounceRate": 0.45},
+  {"day": "2026-03-10", "sessions": 5900, "signups": 84,  "revenue": 17900, "bounceRate": 0.38},
+  {"day": "2026-03-11", "sessions": 6750, "signups": 97,  "revenue": 21050, "bounceRate": 0.34},
+  {"day": "2026-03-12", "sessions": 7300, "signups": 110, "revenue": 23600, "bounceRate": 0.32},
+  {"day": "2026-03-13", "sessions": 6900, "signups": 99,  "revenue": 22100, "bounceRate": 0.34},
+  {"day": "2026-03-14", "sessions": 8050, "signups": 121, "revenue": 26400, "bounceRate": 0.30}
+]

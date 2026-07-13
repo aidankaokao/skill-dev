@@ -1,0 +1,2 @@
+  {"spec_version":"1.0","kind":"mapping","record_path":"data.results","flatten":true,
+   "overrides":{"customer.custId":{"dtype":"text","semantic":"id"}}}

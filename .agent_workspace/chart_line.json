@@ -1,0 +1,2 @@
+  {"spec_version":"1.0","kind":"chart","chart_type":"line","backend":"matplotlib",
+   "x":"day","y":["revenue","revenue_ma3"],"title":"每日營收與3日移動平均"}

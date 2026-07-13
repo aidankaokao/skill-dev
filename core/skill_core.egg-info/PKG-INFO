@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: skill-core
+Version: 0.1.0
+Summary: skill-dev 的標準資料契約（Canonical Dataset）與 spec 驗證核心
+Requires-Python: >=3.9
+Requires-Dist: jsonschema>=4

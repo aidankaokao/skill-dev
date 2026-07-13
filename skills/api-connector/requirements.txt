@@ -1,0 +1,1 @@
+# api-connector 無第三方 PyPI 依賴（純標準庫 urllib；skill_core 為選用軟依賴）。

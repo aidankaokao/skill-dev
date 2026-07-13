@@ -1,0 +1,2 @@
+  {"spec_version":"1.0","kind":"chart","chart_type":"radar","backend":"matplotlib",
+   "x":"product.category","y":"metrics.revenue","series":"customer.tier","aggregate":"sum","title":"各等級 × 品類營收雷達圖"}

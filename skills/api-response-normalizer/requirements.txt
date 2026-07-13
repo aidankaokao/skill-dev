@@ -1,0 +1,2 @@
+# api-response-normalizer 無第三方 PyPI 依賴（標準庫 + 本地共用庫 skill_core）。
+# skill_core 及其依賴（jsonschema）由 `pip install -e core` 提供，不列在此。

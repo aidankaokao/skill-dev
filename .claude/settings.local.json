@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/aidankao/aidan/projects/skill-registry/backend/**)",
+      "Read(//home/aidankao/aidan/projects/skill-registry/**)"
+    ]
+  }
+}

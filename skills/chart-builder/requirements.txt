@@ -1,0 +1,3 @@
+# chart-builder 執行期 PyPI 依賴
+matplotlib>=3.8
+plotly>=5.20

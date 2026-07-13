@@ -1,0 +1,10 @@
+{
+  "spec_version": "1.0",
+  "kind": "chart",
+  "chart_type": "bar",
+  "backend": "matplotlib",
+  "x": "region",
+  "y": "net_total",
+  "aggregate": "sum",
+  "title": "各區域淨銷售額"
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://skill-dev/schemas/request-spec.schema.json",
+  "title": "API Request Spec",
+  "description": "描述一次（可分頁的）對外 API 呼叫。由 LLM 依需求填出，fetch_api.py 執行前驗證。細節見 auth-and-pagination.md。",
+  "type": "object",
+  "required": ["spec_version", "kind", "url"],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": { "type": "string" },
+    "kind": { "const": "request" },
+    "method": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+    "url": { "type": "string" },
+    "headers": { "type": "object" },
+    "params": { "type": "object", "description": "query 參數。" },
+    "body": { "description": "POST/PUT 等的 JSON body。" },
+    "timeout": { "type": "number" },
+    "auth": {
+      "type": "object",
+      "description": "認證；金鑰建議用 *_env 由環境變數帶入，不要寫死在 spec。",
+      "properties": {
+        "type": { "enum": ["bearer", "basic", "header"] },
+        "token_env": { "type": "string" }, "token": { "type": "string" },
+        "user_env": { "type": "string" }, "pass_env": { "type": "string" },
+        "name": { "type": "string" }, "value_env": { "type": "string" }, "value": { "type": "string" }
+      },
+      "required": ["type"]
+    },
+    "retry": {
+      "type": "object",
+      "properties": {
+        "max": { "type": "integer", "minimum": 1, "description": "最多嘗試次數（含首次）。" },
+        "backoff": { "type": "number", "description": "退避基數秒；第 n 次等 backoff*2^(n-1)。" },
+        "on_status": { "type": "array", "items": { "type": "integer" } }
+      }
+    },
+    "rate_limit": {
+      "type": "object",
+      "properties": { "min_interval": { "type": "number", "description": "兩次請求間最小秒數。" } }
+    },
+    "record_path": { "type": "string", "description": "回應中記錄陣列的 dot 路徑；分頁時必填。" },
+    "max_pages": { "type": "integer", "minimum": 1 },
+    "pagination": {
+      "type": "object",
+      "properties": {
+        "type": { "enum": ["none", "page", "offset", "cursor"] },
+        "page_param": { "type": "string" }, "start": { "type": "integer" },
+        "size_param": { "type": "string" }, "size": { "type": "integer" },
+        "offset_param": { "type": "string" },
+        "cursor_path": { "type": "string" }, "cursor_param": { "type": "string" }
+      },
+      "required": ["type"]
+    }
+  }
+}

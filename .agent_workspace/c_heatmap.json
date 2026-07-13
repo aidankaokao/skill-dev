@@ -1,0 +1,2 @@
+  {"spec_version":"1.0","kind":"chart","chart_type":"heatmap","backend":"matplotlib",
+   "x":"customer.region","y":"product.category","value":"metrics.revenue","aggregate":"sum","title":"區域 × 品類 營收熱力圖"}

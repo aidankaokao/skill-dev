@@ -1,0 +1,22 @@
+{
+  "spec_version": "1.0",
+  "kind": "alert",
+  "rules": [
+    {
+      "id": "high_amount",
+      "severity": "warning",
+      "scope": "row",
+      "when": "amount > 2000",
+      "message": "金額異常：{order_id} = {amount}"
+    },
+    {
+      "id": "too_many_unpaid",
+      "severity": "critical",
+      "scope": "aggregate",
+      "count_where": "paid == false",
+      "op": ">",
+      "threshold": 2,
+      "message": "未付款訂單數 {value} 超過 {threshold}"
+    }
+  ]
+}

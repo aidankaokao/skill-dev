@@ -1,0 +1,3 @@
+  {"spec_version":"1.0","kind":"transform","pipeline":[
+    {"op":"window","order_by":[{"column":"day","order":"asc"}],
+     "function":"moving_avg","column":"revenue","window":3,"as":"revenue_ma3"}]}

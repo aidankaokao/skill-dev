@@ -1,0 +1,1 @@
+# skill-scaffold 無第三方 PyPI 依賴（純標準庫；skill_core 為選用軟依賴）。

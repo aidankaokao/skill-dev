@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://skill-dev/schemas/report-spec.schema.json",
+  "title": "Report Spec",
+  "description": "一份報告的宣告式描述：有序 sections + 目標格式。由 LLM 填出，build_report.py 執行前驗證。各 section 型別細節見 section-types.md。",
+  "type": "object",
+  "required": ["spec_version", "kind", "sections"],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": { "type": "string" },
+    "kind": { "const": "report" },
+    "title": { "type": "string" },
+    "formats": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["markdown", "html", "pdf", "csv"] },
+      "description": "要輸出的格式；省略＝只出 markdown。"
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "enum": ["heading", "text", "table", "metrics", "alerts", "image"] }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

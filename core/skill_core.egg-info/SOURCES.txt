@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+skill_core/__init__.py
+skill_core/dataset.py
+skill_core/expr.py
+skill_core/specs.py
+skill_core.egg-info/PKG-INFO
+skill_core.egg-info/SOURCES.txt
+skill_core.egg-info/dependency_links.txt
+skill_core.egg-info/requires.txt
+skill_core.egg-info/top_level.txt
+skill_core/schemas/canonical_dataset.schema.json

@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "requestId": "req-8842",
+  "payload": {
+    "deviceReadings": [
+      {"sensorId": "S01", "location": "Line-A", "temperature": 72.4, "humidity": 41, "recordedAt": "2026-03-01 08:00:00", "alarm": false},
+      {"sensorId": "S02", "location": "Line-A", "temperature": 91.2, "humidity": 55, "recordedAt": "2026-03-01 08:00:00", "alarm": true},
+      {"sensorId": "S03", "location": "Line-B", "temperature": 68.9, "humidity": 38, "recordedAt": "2026-03-01 08:00:00", "alarm": false},
+      {"sensorId": "S01", "location": "Line-A", "temperature": 75.1, "humidity": 43, "recordedAt": "2026-03-01 12:00:00", "alarm": false},
+      {"sensorId": "S02", "location": "Line-A", "temperature": 95.8, "humidity": 60, "recordedAt": "2026-03-01 12:00:00", "alarm": true},
+      {"sensorId": "S03", "location": "Line-B", "temperature": 70.3, "humidity": 39, "recordedAt": "2026-03-01 12:00:00", "alarm": false},
+      {"sensorId": "S01", "location": "Line-A", "temperature": 78.6, "humidity": 46, "recordedAt": "2026-03-01 16:00:00", "alarm": false},
+      {"sensorId": "S02", "location": "Line-A", "temperature": 88.4, "humidity": 52, "recordedAt": "2026-03-01 16:00:00", "alarm": true}
+    ]
+  }
+}

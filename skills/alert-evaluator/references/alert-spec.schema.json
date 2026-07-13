@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://skill-dev/schemas/alert-spec.schema.json",
+  "title": "Alert Rule Spec",
+  "description": "一組告警規則，對 Canonical Dataset 評估後產生結構化告警。欄位細節見 rule-types.md，執行時由引擎驗證。",
+  "type": "object",
+  "required": ["spec_version", "kind", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": { "type": "string" },
+    "kind": { "const": "alert" },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["severity"],
+        "properties": {
+          "id": { "type": "string" },
+          "severity": { "enum": ["info", "warning", "critical"] },
+          "scope": { "enum": ["row", "aggregate"] },
+          "when": { "type": "string", "description": "row scope：每列評估的布林運算式。" },
+          "message": { "type": "string", "description": "告警訊息模板，{欄名} 會被填值；aggregate 可用 {value}/{threshold}。" },
+          "metric": {
+            "type": "object",
+            "description": "aggregate scope：指標。",
+            "required": ["func"],
+            "properties": {
+              "func": { "enum": ["sum", "mean", "min", "max", "median", "count"] },
+              "column": { "type": "string" }
+            }
+          },
+          "count_where": { "type": "string", "description": "aggregate scope：符合此條件的列數作為指標。" },
+          "op": { "enum": [">", ">=", "<", "<=", "==", "!="], "description": "aggregate：指標與 threshold 的比較。" },
+          "threshold": { "type": "number", "description": "aggregate：門檻。" }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+  {"spec_version":"1.0","kind":"chart","chart_type":"donut","backend":"matplotlib",
+   "x":"product.category","y":"metrics.revenue","aggregate":"sum","title":"各品類營收佔比"}

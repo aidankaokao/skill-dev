@@ -1,0 +1,4 @@
+# report-builder 執行期 PyPI 依賴
+# weasyprint 用於 HTML→PDF；需系統套件（cairo/pango/中文字體），見部署說明。
+# 只要 MD/HTML/CSV 不做 PDF 的話，可不裝 weasyprint。
+weasyprint>=61

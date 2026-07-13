@@ -1,0 +1,2 @@
+  {"spec_version":"1.0","kind":"chart","chart_type":"timeline","backend":"matplotlib",
+   "x":"occurredAt","y":"customer.region","status":"paid","title":"訂單事件時間軸（依付款狀態）"}

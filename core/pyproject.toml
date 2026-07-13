@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skill-core"
+version = "0.1.0"
+description = "skill-dev 的標準資料契約（Canonical Dataset）與 spec 驗證核心"
+requires-python = ">=3.9"
+dependencies = [
+    "jsonschema>=4",
+]
+
+[tool.setuptools]
+packages = ["skill_core"]
+
+[tool.setuptools.package-data]
+skill_core = ["schemas/*.json"]

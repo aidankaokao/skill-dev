@@ -1,0 +1,12 @@
+{
+  "spec_version": "1.0",
+  "kind": "chart",
+  "chart_type": "bar",
+  "backend": "matplotlib",
+  "x": "region",
+  "y": "net_total",
+  "aggregate": "sum",
+  "title": "各區域淨總額",
+  "x_label": "區域",
+  "y_label": "淨總額"
+}

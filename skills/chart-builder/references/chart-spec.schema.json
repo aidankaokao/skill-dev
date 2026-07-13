@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://skill-dev/schemas/chart-spec.schema.json",
+  "title": "Chart Spec",
+  "description": "描述如何從 Canonical Dataset 畫一張圖。由 LLM 依需求填出，render_chart.py 執行前驗證。",
+  "type": "object",
+  "required": ["spec_version", "kind", "chart_type", "x"],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": { "type": "string" },
+    "kind": { "const": "chart" },
+    "chart_type": {
+      "enum": ["bar", "line", "scatter", "pie", "donut", "histogram",
+               "pareto", "heatmap", "radar", "timeline"],
+      "description": "圖型。donut/pareto/heatmap/radar/timeline 僅 matplotlib 後端。"
+    },
+    "backend": {
+      "enum": ["matplotlib", "plotly"],
+      "description": "matplotlib=靜態 PNG（供 PDF/Markdown）；plotly=互動 HTML（供前端）。預設 matplotlib。"
+    },
+    "x": {
+      "type": "string",
+      "description": "x 軸欄位；histogram 用它當數值欄；pie 用它當標籤欄。"
+    },
+    "y": {
+      "description": "y 軸欄位；可為單一欄或多欄（多欄＝多系列）。scatter/bar/line 必填；pie 選填（省略＝計數）。",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      ]
+    },
+    "series": {
+      "type": "string",
+      "description": "依此欄的值把資料拆成多個系列（分組著色）。"
+    },
+    "value": {
+      "type": "string",
+      "description": "量值欄。heatmap 用：以 x、y 為兩個維度，value 為著色的量值。"
+    },
+    "status": {
+      "type": "string",
+      "description": "狀態欄。timeline 用：以此欄的值為事件著色（如 paid/state）。"
+    },
+    "aggregate": {
+      "enum": ["sum", "mean", "count", "min", "max"],
+      "description": "把 y 依 x（與 series）分組聚合。bar/line/pie 常用；省略＝不聚合。"
+    },
+    "bins": { "type": "integer", "minimum": 1, "description": "histogram 的分箱數（預設 10）。" },
+    "sort": { "enum": ["x", "y"], "description": "依 x 或第一個系列的 y 排序（bar/line/pie）。" },
+    "limit": { "type": "integer", "minimum": 1, "description": "排序後只取前 N 個（bar/line/pie）。" },
+    "data_labels": { "type": "boolean", "description": "長條上方標數值（僅 bar，matplotlib）。" },
+    "title": { "type": "string" },
+    "x_label": { "type": "string" },
+    "y_label": { "type": "string" }
+  }
+}

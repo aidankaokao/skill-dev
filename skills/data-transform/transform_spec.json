@@ -1,0 +1,33 @@
+{
+  "spec_version": "1.0",
+  "kind": "transform",
+  "pipeline": [
+    {
+      "op": "derive",
+      "column": "net",
+      "expr": "amount * (1 - discount_pct)"
+    },
+    {
+      "op": "aggregate",
+      "group_by": [
+        "region"
+      ],
+      "aggregations": [
+        {
+          "column": "net",
+          "func": "sum",
+          "as": "net_total"
+        }
+      ]
+    },
+    {
+      "op": "sort",
+      "by": [
+        {
+          "column": "net_total",
+          "order": "desc"
+        }
+      ]
+    }
+  ]
+}

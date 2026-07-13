@@ -1,0 +1,22 @@
+name: data-pipeline
+version: 1.0.0
+description: >-
+  資料家族整條鏈路：把格式各異的 API 原始資料正規化成 Canonical Dataset，
+  剖析、依業務規則轉換/聚合、告警、畫圖，最後組裝成報告。這些 skill 共用 skill_core 的
+  標準資料契約，設計來組合使用，建議以此 bundle 整包安裝。
+owner: aidan
+tags: [data, pipeline, canonical-dataset, chart, report]
+include_core: true
+members:
+  - name: api-response-normalizer
+    version: latest
+  - name: tabular-profile
+    version: latest
+  - name: data-transform
+    version: latest
+  - name: alert-evaluator
+    version: latest
+  - name: chart-builder
+    version: latest
+  - name: report-builder
+    version: latest

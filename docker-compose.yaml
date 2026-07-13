@@ -1,0 +1,38 @@
+services:
+  backend:
+    image: ${IMAGE_PREFIX}-backend:${IMAGE_TAG}   # 命名走 .env（見 build.sh），不寫 build:
+    container_name: ${IMAGE_PREFIX}-backend
+    env_file: backend/.env                   # 後端應用層 env（DB / LLM）
+    volumes:
+      - ./backend/data:/app/backend/data     # SQLite 檔 / 產出（見 database.md）
+    # ── 後端對外 port：開發期打開查看，上線時整段註解掉不對外 ──
+    # ports:
+    #   - "${BACKEND_PORT}:8000"             # 容器內固定 8000（api.py 寫死），對外走 .env
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      - "developer=${DEVELOPER_NAME}"
+      - "project.path=${PROJECT_PATH}"
+    restart: unless-stopped
+
+  frontend:
+    image: ${IMAGE_PREFIX}-frontend:${IMAGE_TAG}  # 命名走 .env
+    container_name: ${IMAGE_PREFIX}-frontend
+    environment:
+      - APP_ROUTE=${APP_ROUTE}               # nginx.conf.template envsubst 用（把前端掛在 /<route>/）
+    ports:
+      - "${FRONTEND_PORT}:80"                # 對外 FRONTEND_PORT → 容器 80；實際入口 /<APP_ROUTE>/
+    depends_on:
+      - backend
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      - "developer=${DEVELOPER_NAME}"
+      - "project.path=${PROJECT_PATH}"
+    restart: unless-stopped

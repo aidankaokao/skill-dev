@@ -1,0 +1,17 @@
+{
+  "data": {
+    "transactions": {
+      "pageInfo": {"hasNextPage": false, "endCursor": "MTA="},
+      "edges": [
+        {"node": {"txId": "TX0001", "amount": 1250.00, "currency": "USD", "category": "Software",  "postedAt": "2026-02-01T00:00:00Z", "status": "cleared"}},
+        {"node": {"txId": "TX0002", "amount": 4800.00, "currency": "USD", "category": "Hardware",  "postedAt": "2026-02-03T00:00:00Z", "status": "cleared"}},
+        {"node": {"txId": "TX0003", "amount": 320.50,  "currency": "USD", "category": "Travel",    "postedAt": "2026-02-06T00:00:00Z", "status": "pending"}},
+        {"node": {"txId": "TX0004", "amount": 2100.00, "currency": "USD", "category": "Software",  "postedAt": "2026-02-09T00:00:00Z", "status": "cleared"}},
+        {"node": {"txId": "TX0005", "amount": 150.00,  "currency": "USD", "category": "Travel",    "postedAt": "2026-02-12T00:00:00Z", "status": "failed"}},
+        {"node": {"txId": "TX0006", "amount": 6700.00, "currency": "USD", "category": "Hardware",  "postedAt": "2026-02-15T00:00:00Z", "status": "cleared"}},
+        {"node": {"txId": "TX0007", "amount": 980.00,  "currency": "USD", "category": "Marketing", "postedAt": "2026-02-18T00:00:00Z", "status": "cleared"}},
+        {"node": {"txId": "TX0008", "amount": 5400.00, "currency": "USD", "category": "Software",  "postedAt": "2026-02-22T00:00:00Z", "status": "pending"}}
+      ]
+    }
+  }
+}

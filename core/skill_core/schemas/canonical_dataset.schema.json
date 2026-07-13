@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://skill-dev/schemas/canonical-dataset.schema.json",
+  "title": "Canonical Dataset",
+  "description": "skill-dev 各階段之間流動的標準資料契約。所有 skill 腳本以此為輸入或輸出。",
+  "type": "object",
+  "required": ["records", "schema", "meta"],
+  "additionalProperties": false,
+  "properties": {
+    "records": {
+      "description": "列式記錄；每筆是一個欄位->值的物件。",
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "schema": {
+      "description": "欄位描述清單，與 records 的欄位對應。",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "dtype"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "dtype": {
+            "description": "基礎型別。",
+            "enum": ["number", "text", "datetime", "bool"]
+          },
+          "semantic": {
+            "description": "語意型別（開放字彙，例：date/currency/id/category/percentage）。",
+            "type": ["string", "null"]
+          },
+          "nullable": { "type": "boolean" }
+        }
+      }
+    },
+    "meta": {
+      "description": "資料集層級的中繼資料。",
+      "type": "object",
+      "required": ["rows"],
+      "properties": {
+        "source": { "type": ["string", "null"] },
+        "rows": { "type": "integer", "minimum": 0 },
+        "generated_at": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

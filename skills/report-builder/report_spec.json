@@ -1,0 +1,30 @@
+{
+  "spec_version": "1.0",
+  "kind": "report",
+  "title": "區域銷售摘要",
+  "formats": [
+    "html"
+  ],
+  "sections": [
+    {
+      "type": "heading",
+      "text": "各區淨銷售額",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "dataset": "/home/aidankao/aidan/projects/skill-dev/.agent_workspace/out.json",
+      "caption": "各區淨銷售額"
+    },
+    {
+      "type": "image",
+      "path": "/home/aidankao/aidan/projects/skill-dev/.agent_workspace/chart.png",
+      "caption": "長條圖"
+    },
+    {
+      "type": "alerts",
+      "source": "/home/aidankao/aidan/projects/skill-dev/.agent_workspace/alerts.json",
+      "caption": "告警"
+    }
+  ]
+}

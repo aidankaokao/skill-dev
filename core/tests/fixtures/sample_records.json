@@ -1,0 +1,5 @@
+[
+  {"order_id": "0007", "amount": "1,299.00", "created_date": "2026-01-05", "category": "A", "paid": true},
+  {"order_id": "0008", "amount": "899.50", "created_date": "2026-01-06", "category": "B", "paid": false},
+  {"order_id": "0009", "amount": "", "created_date": "2026-01-07", "category": "A", "paid": true}
+]

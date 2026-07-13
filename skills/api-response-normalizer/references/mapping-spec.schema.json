@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://skill-dev/schemas/mapping-spec.schema.json",
+  "title": "API Response Mapping Spec",
+  "description": "描述如何把原始 API/DB 回傳整形成 Canonical Dataset。由 LLM 依業務需求填出，normalize.py 執行前驗證。",
+  "type": "object",
+  "required": ["spec_version", "kind", "record_path"],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": { "type": "string" },
+    "kind": { "const": "mapping" },
+    "record_path": {
+      "type": "string",
+      "description": "記錄陣列的 dot 路徑；\"\" 或 \"$\" 表示根層本身就是陣列。"
+    },
+    "flatten": {
+      "type": "boolean",
+      "description": "是否把巢狀物件攤平成 dotted 欄位（預設 true）。"
+    },
+    "flatten_separator": {
+      "type": "string",
+      "description": "攤平時的分隔符（預設 '.'）。"
+    },
+    "rename": {
+      "type": "object",
+      "description": "欄位改名：{ 舊名: 新名 }（作用在攤平後的欄位名上）。",
+      "additionalProperties": { "type": "string" }
+    },
+    "select": {
+      "type": "array",
+      "description": "只保留這些欄位（改名後的名稱）。省略＝保留全部；不可為空陣列。",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "drop": {
+      "type": "array",
+      "description": "移除這些欄位（改名後的名稱）。",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "overrides": {
+      "type": "object",
+      "description": "覆寫某欄的 dtype / semantic。",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "dtype": { "enum": ["number", "text", "datetime", "bool"] },
+          "semantic": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "source": { "type": ["string", "null"] }
+  }
+}

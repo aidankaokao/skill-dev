@@ -1,0 +1,3 @@
+{"spec_version":"1.0","kind":"chart","chart_type":"bar","backend":"matplotlib",
+   "x":"customer.region","series":"product.channel","y":"metrics.revenue","aggregate":"sum",
+   "title":"各區域 × 通路 營收"}

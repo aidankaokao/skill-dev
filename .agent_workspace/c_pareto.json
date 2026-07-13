@@ -1,0 +1,2 @@
+  {"spec_version":"1.0","kind":"chart","chart_type":"pareto","backend":"matplotlib",
+   "x":"product.category","y":"metrics.revenue","aggregate":"sum","data_labels":true,"title":"品類營收柏拉圖"}

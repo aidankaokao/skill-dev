@@ -1,0 +1,12 @@
+{
+  "jsonapi": {"version": "1.0"},
+  "meta": {"total": 6},
+  "data": [
+    {"type": "customer", "id": "C-001", "attributes": {"name": "Acme Corp",   "tier": "Enterprise", "region": "North", "lifetimeValue": 48000, "openTickets": 2, "signupDate": "2025-11-03", "active": true}},
+    {"type": "customer", "id": "C-002", "attributes": {"name": "Globex",      "tier": "Pro",        "region": "South", "lifetimeValue": 12500, "openTickets": 0, "signupDate": "2025-12-15", "active": true}},
+    {"type": "customer", "id": "C-003", "attributes": {"name": "Initech",     "tier": "Free",       "region": "East",  "lifetimeValue": 800,   "openTickets": 5, "signupDate": "2026-01-08", "active": false}},
+    {"type": "customer", "id": "C-004", "attributes": {"name": "Umbrella",    "tier": "Enterprise", "region": "West",  "lifetimeValue": 61000, "openTickets": 1, "signupDate": "2025-09-21", "active": true}},
+    {"type": "customer", "id": "C-005", "attributes": {"name": "Hooli",       "tier": "Pro",        "region": "North", "lifetimeValue": 20300, "openTickets": 3, "signupDate": "2026-02-02", "active": true}},
+    {"type": "customer", "id": "C-006", "attributes": {"name": "Stark Ind",   "tier": "Enterprise", "region": "South", "lifetimeValue": 54500, "openTickets": 0, "signupDate": "2025-10-11", "active": true}}
+  ]
+}
